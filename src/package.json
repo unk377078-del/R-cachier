@@ -1,0 +1,7 @@
+{
+  "name": "kash-off-desktop",
+  "version": "1.0.0",
+  "productName": "KashOff POS",
+  "description": "Local desktop wrapper for the KashOff POS",
+  "main": "main.js"
+}
