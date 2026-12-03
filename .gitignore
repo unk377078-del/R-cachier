@@ -1,16 +1,8 @@
-# Electron/Chromium runtime binaries (shipped with the packaged build)
-*.exe
-*.dll
-*.pak
-*.bin
-*.dat
-*.json.gz
-locales/
-LICENSES.chromium.html
-chrome_100_percent.pak
-chrome_200_percent.pak
-resources.pak
-vk_swiftshader_icd.json
+# Local data, tests and tooling state
+.test/
+.freebuff/
+.cloud-attachments/
+*.log
 
 # Build outputs and backups
 resources/*.bak
@@ -18,9 +10,3 @@ resources/*.bak-*
 resources/*.orig-*
 release*/
 node_modules/
-
-# Local test data and tooling state
-.test/
-.freebuff/
-.cloud-attachments/
-*.log
