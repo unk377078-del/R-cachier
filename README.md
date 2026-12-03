@@ -2,6 +2,42 @@
 
 تطبيق كاشير ونقاط بيع محلي لويندوز مبني على Electron، يعمل بدون إنترنت ويحفظ البيانات على الجهاز.
 
+## التشغيل المباشر — النسخة جاهزة للتشغيل
+
+الريبو بيحتوي على نسخة ويندوز كاملة جاهزة (البرنامج + ملفات التشغيل)، مفيش أي تثبيت مطلوب.
+
+1. نزّل المشروع (لازم Git مثبت على الجهاز — شرط أساسي لأن ملف التشغيل حجمه 250MB ومخزّن بـ Git LFS):
+
+```
+git clone https://github.com/unk377078-del/R-cachier.git
+```
+
+2. افتح مجلد المشروع ودوس مرتين على `KashOff-POS.exe`.
+
+> ⚠️ زرار **Download ZIP** في GitHub بينزّل `KashOff-POS.exe` كملف صغير (134 بايت) والبرنامج مش هيشتغل منه. استخدم `git clone` أو GitHub Desktop.
+
+> لو Git LFS مش متثبت: `git lfs install` مرة واحدة قبل الـclone.
+
+الملفات دي لازم تفضل كلها جنب الـexe في نفس المجلد: `resources/`, `locales/`, `*.dll`, `*.pak`, `icudtl.dat`. متشلش الـexe لوحده.
+
+## التحديث
+
+```
+git pull
+```
+لو التعديل في `src`، لازم تعيد بناء الحزمة اللي الـexe بيقراها:
+
+```
+node tools/asar-pack.js src resources/app.asar
+```
+وبعدها اقفل البرنامج وافتحه تاني.
+
+## التشغيل من المصدر (بدون النسخة الجاهزة)
+
+1. ثبّت Node.js.
+2. شغّل `src/setup-and-run.bat` (بينزّل Electron أول مرة من الإنترنت).
+3. لبناء نسخة ويندوز: `src/build-windows.bat` → الناتج في `src/release-v20/KashOff-POS-win32-x64`.
+
 ## المميزات
 
 - شاشة كاشير سريعة: أصناف، بحث، سلة، خصم، دفع، طباعة فاتورة.
@@ -13,22 +49,11 @@
 ## بنية المشروع
 
 ```
+KashOff-POS.exe     البرنامج الجاهز (Electron)
+resources/app.asar  كود التطبيق المحزّم اللي البرنامج بيقراه
 src/                كود التطبيق (main.js, preload.js, index.html, sync*.js)
 tools/              أدوات البناء والاختبار (asar, CDP, e2e)
-resources/app.asar  حزمة التطبيق المستخدمة بواسطة KashOff-POS.exe
 RUNBOOK-AR.md       دليل التشغيل والصيانة
-```
-
-## التشغيل من المصدر
-
-1. ثبّت Node.js.
-2. شغّل `src/setup-and-run.bat` لتنزيل Electron وتشغيل البرنامج.
-3. لبناء نسخة ويندوز قابلة للنقل شغّل `src/build-windows.bat`.
-
-## بناء حزمة التطبيق بعد تعديل `src`
-
-```
-node tools/asar-pack.js src resources/app.asar
 ```
 
 ## البيانات
@@ -38,5 +63,5 @@ node tools/asar-pack.js src resources/app.asar
 
 ## ملاحظات
 
-- مجلد البرنامج يحتوي ملفات Electron runtime (`.exe`, `.dll`, `.pak`) وهي غير متتبعة في Git.
+- ملف `KashOff-POS.exe` (250MB) مخزّن بـ Git LFS لأن GitHub بيرفض أي ملف أكبر من 100MB.
 - راجع `RUNBOOK-AR.md` لتفاصيل التشغيل والصيانة على جهاز العميل.
