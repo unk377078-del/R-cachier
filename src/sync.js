@@ -109,7 +109,7 @@
   function refreshUI() {
     try {
       if (typeof renderGrid === 'function' && typeof cart !== 'undefined' && Array.isArray(cart)) {
-        renderGrid(curCat);
+        renderGrid();
         if (typeof renderCart === 'function') renderCart();
         if (typeof renderTotals === 'function') renderTotals();
       }
